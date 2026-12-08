@@ -1,1 +1,926 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not Found</title><body><h1>404 - Not Found</h1><p>Resource tidak tersedia.</p></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Halaman tidak ditemukan (Ketemu Maling!)</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-room: #1b2234;
+      --bg-floor: #121724;
+      --accent-yellow: #fbbf24;
+      --accent-red: #ef4444;
+      --accent-blue: #3b82f6;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-room);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 50% 25%, #28334e 0%, var(--bg-room) 65%),
+        linear-gradient(to bottom, transparent 78%, var(--bg-floor) 78%);
+    }
+
+    /* Efek Getar Layar saat Teriak Maling */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, 6px) rotate(-1deg); }
+      30% { transform: translate(8px, -6px) rotate(1deg); }
+      45% { transform: translate(-6px, -4px) rotate(-0.5deg); }
+      60% { transform: translate(6px, 5px) rotate(0.5deg); }
+      75% { transform: translate(-4px, 3px) rotate(-0.5deg); }
+    }
+
+    body.shaking {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Overlay Kilatan Sirine Polisi Merah-Biru */
+    #siren-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    body.siren-active #siren-overlay {
+      opacity: 1;
+      animation: sirenFlash 0.45s infinite alternate;
+    }
+
+    @keyframes sirenFlash {
+      0% {
+        box-shadow: inset 0 0 70px 25px rgba(239, 68, 68, 0.75);
+        background: rgba(239, 68, 68, 0.08);
+      }
+      100% {
+        box-shadow: inset 0 0 70px 25px rgba(59, 130, 246, 0.75);
+        background: rgba(59, 130, 246, 0.08);
+      }
+    }
+
+    /* Lapisan Kegelapan & Efek Senter (Dark Flashlight Mode) */
+    #darkness-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      --fx: 50%;
+      --fy: 50%;
+      background: radial-gradient(
+        circle 150px at var(--fx) var(--fy),
+        rgba(255, 252, 220, 0.06) 0%,
+        rgba(8, 11, 20, 0.78) 65%,
+        rgba(3, 5, 10, 0.97) 100%
+      );
+      transition: opacity 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      #darkness-layer {
+        background: radial-gradient(
+          circle 195px at var(--fx) var(--fy),
+          rgba(255, 252, 220, 0.06) 0%,
+          rgba(8, 11, 20, 0.78) 65%,
+          rgba(3, 5, 10, 0.97) 100%
+        );
+      }
+    }
+
+    body.lights-on #darkness-layer {
+      opacity: 0;
+    }
+
+    /* Dekorasi Latar Belakang Ruangan (Jendela Bulan & Lukisan Miring) */
+    .room-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .window-night {
+      position: absolute;
+      top: 12%;
+      left: 8%;
+      width: 110px;
+      height: 140px;
+      background: #0b1120;
+      border: 6px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0.75;
+    }
+
+    .window-night::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 15px #fef08a;
+    }
+
+    .window-night::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(to right, transparent 47%, #334155 47%, #334155 53%, transparent 53%),
+        linear-gradient(to bottom, transparent 47%, #334155 47%, #334155 53%, transparent 53%);
+    }
+
+    .crooked-frame {
+      position: absolute;
+      top: 15%;
+      right: 9%;
+      width: 95px;
+      height: 75px;
+      background: #1e293b;
+      border: 5px solid #64748b;
+      border-radius: 8px;
+      transform: rotate(11deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748b;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 640px) {
+      .window-night { width: 75px; height: 95px; left: 4%; top: 8%; }
+      .crooked-frame { width: 70px; height: 55px; right: 4%; top: 10%; font-size: 9px; }
+    }
+
+    /* Container Utama */
+    .main-container {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      max-width: 780px;
+      padding: 1.25rem 1rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    /* Header 404 */
+    .header-box {
+      margin-top: 0.25rem;
+      z-index: 30;
+      position: relative;
+    }
+
+    .badge-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--accent-yellow);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    h1.error-code {
+      font-size: clamp(4.2rem, 13vw, 6.8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow: 0 6px 0 #0f172a, 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    h1.error-code span {
+      color: var(--accent-yellow);
+    }
+
+    .subtitle {
+      font-size: clamp(0.98rem, 3.2vw, 1.28rem);
+      font-weight: 800;
+      color: #fca5a5;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 0.45rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .desc-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Area Panggung Maling & Speech Bubble */
+    .stage-area {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0.5rem 0;
+    }
+
+    /* Badge Status KEPERGOK! */
+    #caught-badge {
+      position: absolute;
+      top: -6px;
+      right: 8%;
+      background: var(--accent-red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 10px;
+      border: 3px solid #fff;
+      transform: rotate(10deg) scale(0);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+      z-index: 22;
+      pointer-events: none;
+    }
+
+    .stage-area.caught #caught-badge {
+      transform: rotate(10deg) scale(1);
+    }
+
+    /* Balon Kata Alasan Kocak */
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 0.85rem 1.15rem;
+      border-radius: 18px;
+      font-size: clamp(0.88rem, 2.8vw, 1rem);
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 92%;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 3px solid #0f172a;
+      margin-bottom: 14px;
+      z-index: 20;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .speech-bubble:hover {
+      transform: scale(1.02);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 14px 12px 0;
+      border-style: solid;
+      border-color: #0f172a transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 11px 9px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent;
+      z-index: 1;
+    }
+
+    .bubble-tag {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #dc2626;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Wrapper SVG Maling */
+    #thief-wrapper {
+      width: 245px;
+      height: 215px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    #thief-wrapper:active {
+      transform: scale(0.96);
+    }
+
+    #thief-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Animasi Pose Mengendap-endap (Sneak) */
+    @keyframes sneakMove {
+      0%, 100% { transform: translateX(-18px) translateY(0px) rotate(-2deg); }
+      25% { transform: translateX(-6px) translateY(-5px) rotate(1deg); }
+      50% { transform: translateX(18px) translateY(0px) rotate(2deg); }
+      75% { transform: translateX(6px) translateY(-5px) rotate(-1deg); }
+    }
+
+    .stage-area:not(.caught) #thief-body-group {
+      animation: sneakMove 3.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Animasi Pose Panik (Caught) */
+    @keyframes panicJump {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-24px) scale(1.04); }
+      60% { transform: translateY(0) scale(0.97); }
+      80% { transform: translateY(-8px) scale(1.01); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panicTremble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2.5px); }
+      75% { transform: translateX(2.5px); }
+    }
+
+    .stage-area.caught #thief-body-group {
+      animation: panicJump 0.5s ease-out, panicTremble 0.14s infinite 0.5s;
+      transform-origin: center bottom;
+    }
+
+    /* Toggle Visibilitas Pose SVG */
+    .pose-caught {
+      display: none;
+    }
+
+    .stage-area.caught .pose-sneak {
+      display: none;
+    }
+
+    .stage-area.caught .pose-caught {
+      display: block;
+    }
+
+    /* Animasi Keringat Panik */
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+
+    .sweat-1 { animation: sweatDrop 0.8s infinite ease-in; }
+    .sweat-2 { animation: sweatDrop 0.8s infinite 0.4s ease-in; }
+
+    /* Panel Tombol Interaktif (Selalu di atas lapisan gelap agar mudah diklik) */
+    .controls-panel {
+      position: relative;
+      z-index: 35;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Tombol Nyalakan/Matikan Lampu */
+    .btn-lamp {
+      background: #f59e0b;
+      color: #0f172a;
+      border: 2px solid #fef3c7;
+    }
+
+    .btn-lamp:hover {
+      background: #fbbf24;
+    }
+
+    body.lights-on .btn-lamp {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #64748b;
+    }
+
+    /* Tombol Teriak Maling */
+    .btn-scream {
+      background: #dc2626;
+      color: #ffffff;
+      border: 2px solid #fecaca;
+    }
+
+    .btn-scream:hover {
+      background: #ef4444;
+    }
+
+    /* Tombol Utama Kembali ke Direktori */
+    .btn-home {
+      background: #10b981;
+      color: #052e16;
+      border: 2px solid #a7f3d0;
+    }
+
+    .btn-home:hover {
+      background: #34d399;
+    }
+
+    @media (max-width: 520px) {
+      .controls-panel {
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 0.78rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay Sirine Polisi -->
+  <div id="siren-overlay" aria-hidden="true"></div>
+
+  <!-- Lapisan Kegelapan & Sorot Senter -->
+  <div id="darkness-layer" aria-hidden="true"></div>
+
+  <!-- Dekorasi Ruangan Gelap -->
+  <div class="room-decor" aria-hidden="true">
+    <div class="window-night"></div>
+    <div class="crooked-frame">SERVER 404</div>
+  </div>
+
+  <!-- Konten Utama -->
+  <main class="main-container">
+    
+    <!-- Header & Judul -->
+    <header class="header-box">
+      <div class="badge-hint" id="hint-pill">
+        🔦 Arahkan senter ke ruangan gelap untuk cek suara mencurigakan!
+      </div>
+      <h1 class="error-code">4<span>0</span>4</h1>
+      <p class="subtitle">WADUH! HALAMANNYA MAU DIBAWA KABUR MALING!</p>
+      <p class="desc-text">Halaman tidak ditemukan, kayaknya baru aja dimasukin ke karung.</p>
+    </header>
+
+    <!-- Panggung Interaktif Maling -->
+    <section class="stage-area" id="stage" aria-live="polite">
+      <div id="caught-badge">🚨 KEPERGOK!</div>
+
+      <!-- Balon Kata Alasan Kocak -->
+      <div class="speech-bubble" id="speech-bubble" title="Klik untuk dengar alasan maling lainnya">
+        <span class="bubble-tag" id="bubble-tag">🤫 Suara Kaki Mengendap-endap...</span>
+        <span id="bubble-text">"Ssttt... mumpung adminnya lagi tidur, angkut halaman 404-nya pelan-pelan..."</span>
+      </div>
+
+      <!-- Ilustrasi SVG Kartun Maling -->
+      <div id="thief-wrapper" role="button" tabindex="0" aria-label="Karakter maling tertangkap basah, klik untuk ganti alasan">
+        <svg id="thief-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bayangan Lantai -->
+          <ellipse cx="130" cy="206" rx="75" ry="10" fill="rgba(0,0,0,0.45)" />
+
+          <!-- POSE 1: MENGENDAP-ENDAP (SNEAK) -->
+          <g id="thief-body-group">
+            <g class="pose-sneak">
+              <!-- Karung di Punggung -->
+              <g transform="translate(148, 52) rotate(14)">
+                <path d="M12,28 C-8,42 -12,88 18,98 C48,108 75,85 68,52 C62,25 45,20 35,24 L42,8 L22,10 Z" fill="#d97706" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Tali Karung -->
+                <path d="M20,25 Q32,29 42,24" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                <!-- Tulisan di Karung -->
+                <text x="31" y="58" font-family="sans-serif" font-size="9.5" font-weight="900" fill="#451a03" text-anchor="middle">ISI</text>
+                <text x="31" y="70" font-family="sans-serif" font-size="9.5" font-weight="900" fill="#451a03" text-anchor="middle">HALAMAN</text>
+                <text x="31" y="83" font-family="sans-serif" font-size="11" font-weight="900" fill="#7f1d1d" text-anchor="middle">404</text>
+              </g>
+
+              <!-- Kaki Mengendap -->
+              <path d="M102,162 L85,198 L72,198" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M128,162 L145,192 L158,195" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Badan Baju Garis-garis Hitam Putih (Agak Membungkuk) -->
+              <g transform="translate(115, 128) rotate(-14)">
+                <rect x="-26" y="-34" width="52" height="66" rx="22" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+                <!-- Garis-garis Hitam -->
+                <path d="M-24,-18 L24,-18 M-25,-4 L25,-4 M-25,10 L25,10 M-22,23 L22,23" stroke="#0f172a" stroke-width="6"/>
+              </g>
+
+              <!-- Tangan Memegang Karung & Jari Ssst -->
+              <path d="M125,104 Q148,88 158,76" fill="none" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
+              <path d="M125,104 Q148,88 158,76" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="158" cy="76" r="7" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+
+              <!-- Kepala & Kupluk (Menoleh ke Kiri dengan Senyum Licik) -->
+              <g transform="translate(96, 78) rotate(-8)">
+                <!-- Wajah -->
+                <circle cx="0" cy="4" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5"/>
+                <!-- Topeng Mata Hitam -->
+                <rect x="-23" y="-7" width="44" height="15" rx="7" fill="#0f172a"/>
+                <!-- Mata Menyipit Licik -->
+                <ellipse cx="-10" cy="0" rx="4.5" ry="3" fill="#ffffff"/>
+                <circle cx="-11" cy="0" r="1.8" fill="#0f172a"/>
+                <ellipse cx="6" cy="0" rx="4.5" ry="3" fill="#ffffff"/>
+                <circle cx="5" cy="0" r="1.8" fill="#0f172a"/>
+                <!-- Senyum Licik -->
+                <path d="M-11,14 Q-3,20 7,13" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <!-- Kupluk Hitam -->
+                <path d="M-24,-8 C-24,-32 24,-32 24,-8 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+                <rect x="-26" y="-12" width="52" height="8" rx="4" fill="#0f172a"/>
+              </g>
+            </g>
+
+            <!-- POSE 2: KEPERGOK & PANIK ANGKAT TANGAN (CAUGHT) -->
+            <g class="pose-caught">
+              <!-- Karung Terjatuh di Lantai -->
+              <g transform="translate(166, 134) rotate(22)">
+                <path d="M10,22 C-8,34 -10,68 16,74 C42,80 65,64 58,38 C52,18 38,14 28,18 L34,5 L18,7 Z" fill="#d97706" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M16,19 Q26,22 34,18" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="26" y="44" font-family="sans-serif" font-size="8" font-weight="900" fill="#451a03" text-anchor="middle">ISI</text>
+                <text x="26" y="53" font-family="sans-serif" font-size="8" font-weight="900" fill="#451a03" text-anchor="middle">HALAMAN</text>
+                <text x="26" y="64" font-family="sans-serif" font-size="9.5" font-weight="900" fill="#7f1d1d" text-anchor="middle">404</text>
+              </g>
+
+              <!-- Kaki Gemetar -->
+              <path d="M104,160 L98,200 L86,200" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M126,160 L132,200 L144,200" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Kedua Tangan Angkat Menyerah -->
+              <path d="M90,112 L68,72" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+              <path d="M90,112 L68,72" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="67" cy="68" r="7.5" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+
+              <path d="M140,112 L162,72" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+              <path d="M140,112 L162,72" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="163" cy="68" r="7.5" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+
+              <!-- Badan Baju Garis-garis Hitam Putih -->
+              <rect x="88" y="96" width="54" height="68" rx="22" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+              <path d="M90,112 L140,112 M89,126 L141,126 M89,140 L141,140 M92,153 L138,153" stroke="#0f172a" stroke-width="6"/>
+
+              <!-- Kepala Ekspresi Kaget Setengah Mati -->
+              <g transform="translate(115, 68)">
+                <!-- Wajah -->
+                <circle cx="0" cy="4" r="25" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5"/>
+                <!-- Topeng Mata -->
+                <rect x="-24" y="-8" width="48" height="16" rx="8" fill="#0f172a"/>
+                <!-- Mata Melotot Besar -->
+                <circle cx="-10" cy="0" r="6.5" fill="#ffffff"/>
+                <circle cx="-10" cy="0" r="2.2" fill="#0f172a"/>
+                <circle cx="10" cy="0" r="6.5" fill="#ffffff"/>
+                <circle cx="10" cy="0" r="2.2" fill="#0f172a"/>
+                <!-- Mulut Teriak Panik -->
+                <ellipse cx="0" cy="17" rx="8.5" ry="7" fill="#7f1d1d" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M-5,20 Q0,16 5,20" fill="#fca5a5"/>
+                <!-- Kupluk Terangkat Kaget -->
+                <g transform="translate(0, -5) rotate(-6)">
+                  <path d="M-24,-8 C-24,-33 24,-33 24,-8 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+                  <rect x="-26" y="-12" width="52" height="8" rx="4" fill="#0f172a"/>
+                </g>
+                <!-- Keringat Bercucuran -->
+                <path class="sweat-1" d="M-31,-4 Q-35,4 -31,8 Q-27,4 -31,-4 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+                <path class="sweat-2" d="M31,-2 Q35,6 31,10 Q27,6 31,-2 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Tombol Interaktif -->
+    <nav class="controls-panel" aria-label="Kontrol Interaktif">
+      <button type="button" class="btn btn-lamp" id="btn-lamp">
+        💡 Nyalakan Lampu
+      </button>
+
+      <button type="button" class="btn btn-scream" id="btn-scream">
+        📢 Teriak: MALING!!
+      </button>
+
+      <a href="./" class="btn btn-home">
+        🏠 Kembali ke direktori
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const darknessLayer = document.getElementById('darkness-layer');
+      const stage = document.getElementById('stage');
+      const thiefWrapper = document.getElementById('thief-wrapper');
+      const speechBubble = document.getElementById('speech-bubble');
+      const bubbleTag = document.getElementById('bubble-tag');
+      const bubbleText = document.getElementById('bubble-text');
+      const hintPill = document.getElementById('hint-pill');
+      const btnLamp = document.getElementById('btn-lamp');
+      const btnScream = document.getElementById('btn-scream');
+
+      // Daftar Alasan Ngeles Khas Indonesia
+      const alasanKocak = [
+        "Waduh! Salah masuk kamar bang, kirain ini halaman beranda!",
+        "Sumpah bang, halamannya emang kosong dari sananya, bukan saya yang ngambil!",
+        "Ampun Pak Hansip! Saya cuma mau minjem file CSS-nya doang, gak ambil HTML-nya!",
+        "Eh ketahuan... Anu bang, saya lagi numpang nyari sinyal WiFi di sini!",
+        "Jangan teriak bang! Nanti server-nya down, kita sama-sama repot!",
+        "Saya bukan maling bang, saya petugas bersih-bersih cache yang lagi lembur!",
+        "Tolong jangan lapor Pak RT bang, karung ini isinya cuma error log bekas!"
+      ];
+
+      let isCaught = false;
+      let lightsOn = false;
+      let alasanIndex = -1;
+      let sirenTimer = null;
+      let audioCtx = null;
+
+      // Inisialisasi Web Audio API untuk efek suara lucu & sirine (tanpa file eksternal)
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            audioCtx = new AudioContext();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      // Efek suara kaget kartun ("Boing / Terkejut") saat maling kepergok
+      function playShockSound() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.32);
+
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {
+          // Abaikan jika browser memblokir autoplay audio sebelum interaksi
+        }
+      }
+
+      // Efek suara sirine & teriakan lucu saat tombol "Teriak: MALING!!" ditekan
+      function playSirenSound() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          // Pola nada sirine "Ninu-ninu"
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.linearRampToValueAtTime(920, now + 0.25);
+          osc.frequency.linearRampToValueAtTime(620, now + 0.5);
+          osc.frequency.linearRampToValueAtTime(920, now + 0.75);
+          osc.frequency.linearRampToValueAtTime(620, now + 1.0);
+          osc.frequency.linearRampToValueAtTime(920, now + 1.25);
+          osc.frequency.linearRampToValueAtTime(580, now + 1.5);
+
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.setValueAtTime(0.14, now + 1.3);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 1.6);
+        } catch (e) {
+          // Abaikan error audio
+        }
+      }
+
+      // Ambil alasan berikutnya secara bergantian
+      function nextAlasan() {
+        alasanIndex = (alasanIndex + 1) % alasanKocak.length;
+        bubbleTag.textContent = "😱 Alasan Si Maling (Klik untuk alasan lain):";
+        bubbleText.textContent = `"${alasanKocak[alasanIndex]}"`;
+      }
+
+      // Ubah status maling menjadi KEPERGOK!
+      function catchThief(playSound = true) {
+        if (!isCaught) {
+          isCaught = true;
+          stage.classList.add('caught');
+          hintPill.textContent = "🚨 Maling tertangkap basah! Klik malingnya buat dengar alasan lainnya.";
+          nextAlasan();
+          if (playSound) playShockSound();
+        }
+      }
+
+      // Kembalikan maling ke mode mengendap-endap saat lampu dimatikan
+      function resetSneakMode() {
+        isCaught = false;
+        stage.classList.remove('caught');
+        hintPill.textContent = "🔦 Arahkan senter ke ruangan gelap untuk cek suara mencurigakan!";
+        bubbleTag.textContent = "🤫 Suara Kaki Mengendap-endap...";
+        bubbleText.textContent = '"Ssttt... mumpung adminnya lagi tidur, angkut halaman 404-nya pelan-pelan..."';
+      }
+
+      // Cek apakah posisi senter mengenai area karakter maling
+      function checkFlashlightHit(clientX, clientY) {
+        if (lightsOn || isCaught) return;
+
+        const rect = thiefWrapper.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const dist = Math.hypot(clientX - centerX, clientY - centerY);
+
+        // Radius deteksi sorot senter
+        const hitRadius = window.innerWidth < 768 ? 135 : 165;
+        if (dist <= hitRadius) {
+          catchThief(true);
+        }
+      }
+
+      // Update posisi radial-gradient senter
+      function updateFlashlight(x, y) {
+        darknessLayer.style.setProperty('--fx', `${x}px`);
+        darknessLayer.style.setProperty('--fy', `${y}px`);
+        checkFlashlightHit(x, y);
+      }
+
+      // Event listener mouse & sentuhan layar HP
+      window.addEventListener('mousemove', (e) => {
+        updateFlashlight(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateFlashlight(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateFlashlight(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // Klik pada maling atau balon kata untuk mengganti alasan ngeles
+      function handleThiefInteract() {
+        initAudio();
+        if (!isCaught) {
+          catchThief(true);
+        } else {
+          nextAlasan();
+          // Efek loncat kecil saat diklik
+          stage.classList.remove('caught');
+          void stage.offsetWidth; // trigger reflow animasi
+          stage.classList.add('caught');
+        }
+      }
+
+      thiefWrapper.addEventListener('click', handleThiefInteract);
+      thiefWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleThiefInteract();
+        }
+      });
+      speechBubble.addEventListener('click', handleThiefInteract);
+
+      // Tombol Nyalakan / Matikan Lampu
+      btnLamp.addEventListener('click', () => {
+        initAudio();
+        lightsOn = !lightsOn;
+
+        if (lightsOn) {
+          body.classList.add('lights-on');
+          btnLamp.innerHTML = '🌑 Matikan Lampu';
+          catchThief(true);
+        } else {
+          body.classList.remove('lights-on');
+          btnLamp.innerHTML = '💡 Nyalakan Lampu';
+          resetSneakMode();
+        }
+      });
+
+      // Tombol Teriak: MALING!!
+      btnScream.addEventListener('click', () => {
+        initAudio();
+        
+        // Pastikan lampu menyala & maling kepergok
+        if (!lightsOn) {
+          lightsOn = true;
+          body.classList.add('lights-on');
+          btnLamp.innerHTML = '🌑 Matikan Lampu';
+        }
+        
+        if (!isCaught) {
+          catchThief(false);
+        } else {
+          nextAlasan();
+        }
+
+        // Ulangi animasi lompat panik
+        stage.classList.remove('caught');
+        void stage.offsetWidth;
+        stage.classList.add('caught');
+
+        // Trigger getar layar
+        body.classList.remove('shaking');
+        void body.offsetWidth;
+        body.classList.add('shaking');
+
+        // Trigger sirine merah-biru & suara
+        body.classList.add('siren-active');
+        playSirenSound();
+
+        clearTimeout(sirenTimer);
+        sirenTimer = setTimeout(() => {
+          body.classList.remove('siren-active');
+          body.classList.remove('shaking');
+        }, 2200);
+      });
+
+      // Posisikan sorot senter awal di pojok kiri atas agar maling tidak langsung tersorot saat halaman baru dimuat
+      window.addEventListener('load', () => {
+        updateFlashlight(window.innerWidth * 0.2, window.innerHeight * 0.22);
+      });
+    })();
+  </script>
+</body>
+</html>
