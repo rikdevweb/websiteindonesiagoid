@@ -82,8 +82,14 @@ try {
 await writeOut('assets/js/app.bundle.js', bundledJs);
 
 // Halaman indeks netral mencegah directory listing pada Live Server dan hosting statis.
-const folderIndex = '<!doctype html><html lang="id"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not Found</title><body><h1>404 - Not Found</h1><p>Resource tidak tersedia.</p></body></html>';
-for (const path of ['assets/index.html', 'assets/css/index.html', 'assets/js/index.html']) {
-  await writeOut(path, folderIndex);
+// Gunakan halaman 404 maling untuk semua folder aset.
+const custom404 = await readFile(join(src, '404.html'), 'utf8');
+
+for (const path of [
+  'assets/index.html',
+  'assets/css/index.html',
+  'assets/js/index.html'
+]) {
+  await writeOut(path, custom404);
 }
 console.log('Build selesai: dist/');
