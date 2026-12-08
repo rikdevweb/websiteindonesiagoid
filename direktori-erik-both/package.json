@@ -1,0 +1,12 @@
+{
+  "name": "direktori-erik-secure-static",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/build.mjs"
+  },
+  "devDependencies": {
+    "terser": "^5.39.0"
+  }
+}

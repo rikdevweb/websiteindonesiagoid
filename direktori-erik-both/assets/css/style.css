@@ -1,0 +1,23 @@
+/* Stylesheet tambahan eksternal untuk Direktori Erik.
+   Utilitas utama saat ini masih disediakan oleh Tailwind Play CDN di index.html. */
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+html.dark { color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 3px;
+}
+::selection { background: rgba(6, 182, 212, .25); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
