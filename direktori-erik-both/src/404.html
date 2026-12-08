@@ -501,7 +501,7 @@
     }
   </style>
 </head>
-<body class="lights-on">
+<body>
 
   <!-- Overlay Sirine Polisi -->
   <div id="siren-overlay" aria-hidden="true"></div>
@@ -653,7 +653,7 @@
     <!-- Tombol Interaktif -->
     <nav class="controls-panel" aria-label="Kontrol Interaktif">
       <button type="button" class="btn btn-lamp" id="btn-lamp">
-        🌑 Matikan Lampu
+        💡 Nyalakan Lampu
       </button>
 
       <button type="button" class="btn btn-scream" id="btn-scream">
@@ -692,7 +692,7 @@
       ];
 
       let isCaught = false;
-      let lightsOn = true;
+      let lightsOn = false;
       let alasanIndex = -1;
       let sirenTimer = null;
       let audioCtx = null;
@@ -869,11 +869,11 @@
 
         if (lightsOn) {
           body.classList.add('lights-on');
-          btnLamp.innerHTML = '🌑 Matikan Lampu';
+          btnLamp.innerHTML = '💡 Nyalakan Lampu';
           catchThief(true);
         } else {
           body.classList.remove('lights-on');
-          btnLamp.innerHTML = '🌑 Matikan Lampu';
+          btnLamp.innerHTML = '💡 Nyalakan Lampu';
           resetSneakMode();
         }
       });
@@ -886,7 +886,7 @@
         if (!lightsOn) {
           lightsOn = true;
           body.classList.add('lights-on');
-          btnLamp.innerHTML = '🌑 Matikan Lampu';
+          btnLamp.innerHTML = '💡 Nyalakan Lampu';
         }
         
         if (!isCaught) {
